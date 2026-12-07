@@ -19,12 +19,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm install
-      - run: npm run build
-      - run: cp dist/index.html dist/404.html
+          node-version: 22
+
+      - name: Install packages
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Build static site
+        run: npx tsx scripts/build-static-data.ts && npx vite build
+        env:
+          GITHUB_PAGES: 'true'
+          VITE_STATIC_SITE: 'true'
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
