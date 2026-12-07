@@ -1,0 +1,6 @@
+{
+  "name": "Bluestream Quotation & Catalog",
+  "description": "B2B product catalog, visual SKU search, and formal UAE VAT A4 quotation builder for Bluestream Trading LLC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
