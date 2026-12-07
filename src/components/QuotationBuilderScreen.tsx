@@ -17,6 +17,7 @@ import {
   fmtAEDCompact,
   formatFormalDate,
   QUOTATION_NOTES_BULLETS,
+  SALES_PERSONS,
   STANDARD_GENERAL_TERMS,
   STANDARD_TERMS_ITEMS,
   type Quotation,
@@ -619,9 +620,47 @@ export function QuotationBuilderScreen({
                   />
                 </label>
 
+                <label className="flex flex-col gap-gutter-xs sm:col-span-2">
+                  <span className="font-label text-label-lg text-light-on-surface">
+                    Select Sales Person
+                  </span>
+                  <select
+                    aria-label="Select Sales Person"
+                    value={
+                      SALES_PERSONS.find(
+                        (p) =>
+                          p.name === quotation.salesPersonName &&
+                          p.email === quotation.salesPersonEmail,
+                      )?.id ?? 'custom'
+                    }
+                    onChange={(e) => {
+                      const selected = SALES_PERSONS.find(
+                        (p) => p.id === e.target.value,
+                      );
+                      if (selected) {
+                        onChange({
+                          ...quotation,
+                          salesPersonName: selected.name,
+                          salesPersonTitle: selected.title,
+                          salesPersonPhone: selected.phone,
+                          salesPersonEmail: selected.email,
+                        });
+                      }
+                    }}
+                    className="w-full rounded bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none"
+                  >
+                    {SALES_PERSONS.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name} — {p.title} ({p.phone})
+                      </option>
+                    ))}
+                    <option value="custom">Custom Sales Person</option>
+                  </select>
+                </label>
+
                 <label className="flex flex-col gap-gutter-xs">
                   <span className="font-label text-label-lg text-light-on-surface">
-                    Sales Engineer
+                    Sales Person Name
                   </span>
                   <input
                     type="text"
@@ -635,7 +674,7 @@ export function QuotationBuilderScreen({
 
                 <label className="flex flex-col gap-gutter-xs">
                   <span className="font-label text-label-lg text-light-on-surface">
-                    Engineer Title
+                    Designation / Title
                   </span>
                   <input
                     type="text"
@@ -649,7 +688,7 @@ export function QuotationBuilderScreen({
 
                 <label className="flex flex-col gap-gutter-xs">
                   <span className="font-label text-label-lg text-light-on-surface">
-                    Engineer Phone
+                    Sales Person Phone
                   </span>
                   <input
                     type="text"
@@ -663,7 +702,7 @@ export function QuotationBuilderScreen({
 
                 <label className="flex flex-col gap-gutter-xs">
                   <span className="font-label text-label-lg text-light-on-surface">
-                    Engineer Email
+                    Sales Person Email
                   </span>
                   <input
                     type="email"

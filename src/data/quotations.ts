@@ -39,6 +39,38 @@ export interface Quotation {
   status: 'DRAFT' | 'SAVED';
 }
 
+export interface SalesPersonProfile {
+  id: string;
+  name: string;
+  title: string;
+  phone: string;
+  email: string;
+}
+
+export const SALES_PERSONS: SalesPersonProfile[] = [
+  {
+    id: 'vishnu',
+    name: 'Vishnu Ravi',
+    title: 'Senior Sales Engineer',
+    phone: '+971 55 342 1381',
+    email: 'vishnu@bluestreamme.com',
+  },
+  {
+    id: 'sudeesh',
+    name: 'Sudeesh Kumar',
+    title: 'Product Consultant',
+    phone: '+971 552219564',
+    email: 'sudeesh@bluestreamme.com',
+  },
+  {
+    id: 'arun',
+    name: 'Arun Kumar',
+    title: 'Customer Support Associate',
+    phone: '+97155 221 9561',
+    email: 'arun@bluestreamme.com',
+  },
+];
+
 export const BLUESTREAM_COMPANY_INFO = {
   name: 'BLUESTREAM ENVIRONMENTAL TECHNOLOGY LLC',
   chequePayee: 'BLUE STREAM ENVIRONMENTAL TECHNOLOGY LLC.',
